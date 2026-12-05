@@ -1,3 +1,4 @@
+
 services:
   api:
     build:
@@ -6,18 +7,23 @@ services:
     expose:
       - "3001"
     volumes:
-      - ./data:/app/data
+      - rackvisual_data:/app/data
     environment:
       NODE_ENV: production
       PORT: 3001
       DB_PATH: /app/data/rackvisual.db
     command: node dist/index.js
+    restart: unless-stopped
 
   web:
     build:
       context: ./frontend
       dockerfile: Dockerfile.prod
-    ports:
-      - "80:80"
+    expose:
+      - "80"
     depends_on:
       - api
+    restart: unless-stopped
+
+volumes:
+  rackvisual_data:
